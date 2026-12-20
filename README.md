@@ -24,6 +24,7 @@ Mistral Vibe's own app shows a "percent of your plan used" meter, and Paseo show
 | **Spend**: dollars used and the limit, per allowance | $296.68 / $300.00 | `amount`, `used`, `currency` |
 | **Plan** | Individual | `/billing/subscription` `plan_name` |
 | **Vibe pay-as-you-go** | Off | `vibe_payg_enabled` |
+| **Check privacy settings** | link to `chat.mistral.ai/work?profile_dialog=privacy` | fixed link: Mistral has no API for the training setting |
 
 Reset times show in your local time zone; Mistral resets both allowances at 00:00 UTC on the 1st of each month. An organization whose Vibe and API allowances are merged shows one **Vibe + API** meter instead. Bar colours follow Paseo's own thresholds for how much is used.
 

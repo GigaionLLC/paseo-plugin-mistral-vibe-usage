@@ -67,6 +67,7 @@ test("maps both budgets to windows, balances, plan and pay-as-you-go", async () 
   assert.equal(report.balances?.[0].limit, 300);
   assert.ok(Math.abs((report.balances?.[0].remaining ?? 0) - 3.48) < 0.01);
   assert.deepEqual(report.details?.[0], { id: "vibe-payg", label: "Vibe pay-as-you-go", value: "Off", tone: "warning" });
+  assert.deepEqual(report.details?.[1], { id: "privacy", label: "Check privacy settings", value: "https://chat.mistral.ai/work?profile_dialog=privacy" });
   // The key only goes to api.mistral.ai, as a bearer token, with redirects refused.
   assert.ok(seen.every((s) => s.url.startsWith("https://api.mistral.ai/v1/billing/")));
   assert.ok(seen.every((s) => s.auth === "Bearer test-key" && s.redirect === "error"));

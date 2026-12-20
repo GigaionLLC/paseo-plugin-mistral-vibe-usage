@@ -21,6 +21,7 @@ It uses the Mistral API key that Vibe already uses: `MISTRAL_API_KEY` from the d
 - **Vibe Code (monthly)** and **API (monthly)** used percentages, with reset times. An organization whose allowances are merged shows one **Vibe + API** meter.
 - Dollar spend and the remainder for each allowance, when Mistral reports it in USD.
 - The plan name and whether Vibe pay-as-you-go is on.
+- A "Check privacy settings" row with the link to Mistral's privacy settings, where you can turn off the use of your data to improve Mistral's models. Mistral has no API that reports this setting, so the plugin cannot show whether it is on or off.
 
 ## Data and permissions
 

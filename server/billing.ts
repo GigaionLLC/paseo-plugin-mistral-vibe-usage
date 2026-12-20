@@ -16,6 +16,8 @@ import { z } from "zod";
  * sent to api.mistral.ai.
  */
 export const API_BASE = "https://api.mistral.ai/v1";
+/** Where Mistral lets you turn off training on your data (the link Vibe's /data-retention prints). */
+export const PRIVACY_URL = "https://chat.mistral.ai/work?profile_dialog=privacy";
 const TIMEOUT_MS = 10_000;
 
 const WindowSchema = z.looseObject({
@@ -188,6 +190,8 @@ export function toReport(budget: z.infer<typeof BudgetSchema>, subscription: Sub
       tone: payg ? "default" : "warning",
     });
   }
+  // Mistral exposes no API for the "use my data to improve models" setting; point at it instead.
+  details.push({ id: "privacy", label: "Check privacy settings", value: PRIVACY_URL });
   return {
     status: "available",
     ...(subscription?.plan_name ? { planLabel: titleCase(subscription.plan_name) } : {}),
