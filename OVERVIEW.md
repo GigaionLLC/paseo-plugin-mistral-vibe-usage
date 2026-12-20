@@ -1,6 +1,6 @@
 # Mistral Vibe usage
 
-Adds Mistral to Paseo's Usage list, next to the built-in Claude and Codex meters. It shows how much of your monthly Mistral Vibe Code allowance and your API allowance you have used, when each resets, and the dollars left.
+Adds Mistral Vibe to Paseo's Usage list, next to the built-in Claude and Codex meters. It shows how much of your monthly Mistral Vibe Code allowance and your API allowance you have used, when each resets, and the dollars left.
 
 ## How it works
 

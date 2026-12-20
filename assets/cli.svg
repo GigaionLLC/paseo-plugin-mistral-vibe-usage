@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace">
+  <title>paseo usage output with the plugin installed (example values)</title>
+  <rect width="880" height="300" rx="14" fill="#0b0d11"/>
+  <circle cx="28" cy="24" r="6" fill="#ff5f57"/><circle cx="48" cy="24" r="6" fill="#febc2e"/><circle cx="68" cy="24" r="6" fill="#28c840"/>
+  <text x="440" y="29" font-size="13" fill="#5d6577" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif">terminal</text>
+  <g font-size="14">
+    <text x="28" y="70" fill="#3ccf91">$</text><text x="46" y="70" fill="#e8eaf0">paseo usage --refresh</text>
+    <g fill="#8b93a7"><text x="28" y="104">SOURCE</text><text x="168" y="104">ACCOUNT</text><text x="262" y="104">STATUS</text><text x="360" y="104">USAGE</text></g>
+    <text x="28" y="132" fill="#e8eaf0">Mistral Vibe</text><text x="168" y="132" fill="#e8eaf0">Mistral</text><text x="262" y="132" fill="#3ccf91">available</text>
+    <text x="360" y="132" fill="#e8eaf0">Vibe Code (monthly): <tspan fill="#f5a524">72% used, 28% remaining</tspan></text>
+    <text x="360" y="156" fill="#e8eaf0">API (monthly): <tspan fill="#3ccf91">41% used, 59% remaining</tspan></text>
+    <text x="360" y="180" fill="#e8eaf0">Vibe Code spend: 216 used, 84 remaining, 300 limit (usd)</text>
+    <text x="360" y="204" fill="#e8eaf0">API spend: 12.3 used, 17.7 remaining, 30 limit (usd)</text>
+    <text x="360" y="228" fill="#8b93a7">Last successful: 2026-12-20T19:52:41Z</text>
+  </g>
+  <text x="440" y="276" font-size="12" fill="#5d6577" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif">Other usage sources omitted. Example values.</text>
+</svg>

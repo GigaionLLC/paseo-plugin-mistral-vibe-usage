@@ -1,8 +1,8 @@
 {
   "id": "mistral-vibe-usage",
   "name": "Mistral Vibe usage",
-  "description": "Shows your Mistral Vibe Code and API monthly budget usage in Paseo's Usage list",
-  "media": [],
+  "description": "Shows your Mistral Vibe Code and API monthly allowance usage, dollars left and reset time in Paseo's Usage list",
+  "media": ["assets/usage-card.png", "assets/cli.png"],
   "requirements": {
     "paseo": ">=0.21.6"
   }
