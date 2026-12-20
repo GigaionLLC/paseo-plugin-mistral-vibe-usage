@@ -132,3 +132,33 @@ test("dotenv parsing and key resolution follow Vibe's rules", async () => {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("a nearly spent allowance never reads as 100% while budget is left", async () => {
+  const body = {
+    vibe_budget: {
+      currency: "USD",
+      windows: [{ name: "month", amount: 300, used: 298.48, usage_percentage: 99.4933, resets_at: "2027-01-01T00:00:00Z" }],
+    },
+    api_budget: {
+      currency: "USD",
+      windows: [{ name: "month", amount: 30, used: 30, usage_percentage: 100, resets_at: "2027-01-01T00:00:00Z" }],
+    },
+  };
+  const report = await readUsage("k", fakeFetch({ "billing/budget": { status: 200, body }, "billing/subscription": { status: 500 } }));
+  assert.equal(report.status, "available");
+  if (report.status !== "available") return;
+  assert.equal(report.windows[0].usedPct, 99.4);
+  assert.equal(report.windows[0].remainingPct, 0.6);
+  assert.equal(report.windows[1].usedPct, 100);
+  assert.equal(report.windows[1].remainingPct, 0);
+});
+
+test("displayPct rounds to one decimal and keeps below-limit values under 99.5", async () => {
+  const { displayPct } = await import("../server/billing");
+  assert.equal(displayPct(63.108), 63.1);
+  assert.equal(displayPct(99.49), 99.4);
+  assert.equal(displayPct(99.96), 99.4);
+  assert.equal(displayPct(99.2, true), 100);
+  assert.equal(displayPct(100), 100);
+  assert.equal(displayPct(null), null);
+});

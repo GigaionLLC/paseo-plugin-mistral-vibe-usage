@@ -1,7 +1,7 @@
 {
   "name": "paseo-plugin-mistral-vibe-usage",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Paseo plugin: Mistral Vibe Code and API allowance usage in Paseo's Usage list",
   "license": "MIT",
   "repository": {

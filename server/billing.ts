@@ -89,6 +89,16 @@ function round(value: number | null | undefined, digits: number): number | null 
   return Math.round(value * factor) / factor;
 }
 
+/**
+ * Percent used for display. Paseo shows whole percents (Math.round), so 99.5 would read as
+ * "100% used" while budget is left. Below the limit, never report a value that rounds to 100.
+ */
+export function displayPct(raw: number | null | undefined, atLimit = false): number | null {
+  if (raw === null || raw === undefined || !Number.isFinite(raw)) return null;
+  if (atLimit || raw >= 100) return 100;
+  return Math.min(round(Math.max(0, raw), 1) ?? 0, 99.4);
+}
+
 function windowLabel(name: string | undefined): string {
   switch (name) {
     case "month":
@@ -132,7 +142,9 @@ function mapSlot(slot: BudgetSlot, windows: UsageWindow[], balances: UsageBalanc
       ];
   for (const entry of entries) {
     const suffix = entry.name ? `-${entry.name}` : "";
-    const pct = round(entry.usage_percentage, 1);
+    const atLimit =
+      entry.used != null && entry.amount != null ? entry.used >= entry.amount : (entry.usage_percentage ?? 0) >= 100;
+    const pct = displayPct(entry.usage_percentage, atLimit);
     const when = windowLabel(entry.name);
     const window = windowFromUsedPct({
       id: `${slot.id}${suffix}`,
