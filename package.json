@@ -1,0 +1,37 @@
+{
+  "name": "paseo-plugin-mistral-vibe-usage",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Paseo plugin: Mistral Vibe Code and API budget usage meters",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GigaionLLC/paseo-plugin-mistral-vibe-usage.git"
+  },
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "mistral",
+    "vibe",
+    "usage"
+  ],
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "index.server.ts",
+    "server/",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.21.6",
+    "@types/node": "^20.9.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}

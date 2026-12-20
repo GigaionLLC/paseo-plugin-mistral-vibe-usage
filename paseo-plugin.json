@@ -1,0 +1,9 @@
+{
+  "id": "mistral-vibe-usage",
+  "name": "Mistral Vibe usage",
+  "description": "Shows your Mistral Vibe Code and API monthly budget usage in Paseo's Usage list",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.21.6"
+  }
+}
