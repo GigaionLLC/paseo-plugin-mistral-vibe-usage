@@ -7,8 +7,8 @@
 A [Paseo](https://paseo.sh) plugin that adds **Mistral Vibe** to Paseo's **Usage** list, beside the built-in Claude and Codex meters. It shows how much of your monthly **Vibe Code** allowance and your **API** allowance you have used, the dollars left, and when each one resets.
 
 <p align="center">
-  <img src="assets/usage-panel.png" alt="The Mistral Vibe card in Paseo's Usage list: Vibe Code (monthly) 99% used, API (monthly) 63% used, Vibe Code spend $296.68 of $300.00, API spend $18.93 of $30.00, plan Individual, Vibe pay-as-you-go Off" width="720">
-  <br><sub>Screenshot of the plugin running in the Paseo app, 2026-12-20.</sub>
+  <img src="assets/usage-panel.png" alt="The Mistral Vibe card in Paseo's Usage list: Vibe Code (monthly) 99% used, API (monthly) 64% used, Vibe Code spend $297.35 of $300.00, API spend $19.13 of $30.00, plan Individual, Vibe pay-as-you-go Off, Check privacy settings link" width="720">
+  <br><sub>Screenshot of the plugin running in the Paseo app, 2026-12-20 (v0.1.1).</sub>
 </p>
 
 ## Why
@@ -19,9 +19,9 @@ Mistral Vibe's own app shows a "percent of your plan used" meter, and Paseo show
 
 | Item | In the screenshot | Source field |
 |---|---|---|
-| **Vibe Code (monthly)**: used and remaining percent, reset time | 99% used, resets in 11d 4h | `vibe_budget.windows[]` |
-| **API (monthly)**: used and remaining percent, reset time | 63% used | `api_budget.windows[]` |
-| **Spend**: dollars used and the limit, per allowance | $296.68 / $300.00 | `amount`, `used`, `currency` |
+| **Vibe Code (monthly)**: used and remaining percent, reset time | 99% used, resets in 11d 3h | `vibe_budget.windows[]` |
+| **API (monthly)**: used and remaining percent, reset time | 64% used | `api_budget.windows[]` |
+| **Spend**: dollars used and the limit, per allowance | $297.35 / $300.00 | `amount`, `used`, `currency` |
 | **Plan** | Individual | `/billing/subscription` `plan_name` |
 | **Vibe pay-as-you-go** | Off | `vibe_payg_enabled` |
 | **Check privacy settings** | link to `chat.mistral.ai/work?profile_dialog=privacy` | fixed link: Mistral has no API for the training setting |
