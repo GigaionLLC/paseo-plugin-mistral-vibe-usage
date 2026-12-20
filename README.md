@@ -7,8 +7,8 @@
 A [Paseo](https://paseo.sh) plugin that adds **Mistral Vibe** to Paseo's **Usage** list, beside the built-in Claude and Codex meters. It shows how much of your monthly **Vibe Code** allowance and your **API** allowance you have used, the dollars left, and when each one resets.
 
 <p align="center">
-  <img src="assets/usage-card.png" alt="Mistral Vibe usage meter: Vibe Code 72% used, API 41% used, plan Individual, pay-as-you-go off" width="720">
-  <br><sub>Illustration with example values.</sub>
+  <img src="assets/usage-panel.png" alt="The Mistral Vibe card in Paseo's Usage list: Vibe Code (monthly) 99% used, API (monthly) 63% used, Vibe Code spend $296.68 of $300.00, API spend $18.93 of $30.00, plan Individual, Vibe pay-as-you-go Off" width="720">
+  <br><sub>Screenshot of the plugin running in the Paseo app, 2026-12-20.</sub>
 </p>
 
 ## Why
@@ -17,21 +17,27 @@ Mistral Vibe's own app shows a "percent of your plan used" meter, and Paseo show
 
 ## What it shows
 
-| Item | Example | Source field |
+| Item | In the screenshot | Source field |
 |---|---|---|
-| **Vibe Code (monthly)**: used and remaining percent, reset time | 72% used, resets Jan 1 00:00 UTC | `vibe_budget.windows[]` |
-| **API (monthly)**: used and remaining percent, reset time | 41% used | `api_budget.windows[]` |
-| **Spend**: dollars used, left and the limit, per allowance | $216.00 of $300.00 | `amount`, `used`, `currency` |
+| **Vibe Code (monthly)**: used and remaining percent, reset time | 99% used, resets in 11d 4h | `vibe_budget.windows[]` |
+| **API (monthly)**: used and remaining percent, reset time | 63% used | `api_budget.windows[]` |
+| **Spend**: dollars used and the limit, per allowance | $296.68 / $300.00 | `amount`, `used`, `currency` |
 | **Plan** | Individual | `/billing/subscription` `plan_name` |
 | **Vibe pay-as-you-go** | Off | `vibe_payg_enabled` |
 
-An organization whose Vibe and API allowances are merged shows one **Vibe + API** meter instead. The bars turn amber, then red, as an allowance runs low, using Paseo's own thresholds.
+Reset times show in your local time zone; Mistral resets both allowances at 00:00 UTC on the 1st of each month. An organization whose Vibe and API allowances are merged shows one **Vibe + API** meter instead. Bar colours follow Paseo's own thresholds for how much is used.
 
-The same report is available on the command line:
+The same report is available on the command line (other usage sources left out):
 
-<p align="center">
-  <img src="assets/cli.png" alt="paseo usage --refresh output with a Mistral Vibe row" width="720">
-</p>
+```text
+$ paseo usage --refresh
+SOURCE          ACCOUNT                      STATUS     USAGE
+Mistral Vibe    Mistral                      available  Vibe Code (monthly): 98.9% used, 1.1% remaining
+                                                        API (monthly): 63.1% used, 36.9% remaining
+                                                        Vibe Code spend: 296.68 used, 3.32 remaining, 300 limit (usd)
+                                                        API spend: 18.93 used, 11.07 remaining, 30 limit (usd)
+                                                        Last successful: 2026-12-20T19:54:52.481Z
+```
 
 ## How it works
 
@@ -111,7 +117,7 @@ paseo plugin logs mistral-vibe-usage
 | `server/credentials.ts` | Finds the key the way Vibe does (`MISTRAL_API_KEY`, `$VIBE_HOME/.env`) |
 | `server/billing.ts` | Calls the billing API and maps it to a Paseo usage report |
 | `test/plugin.test.ts` | Mapping, error-state and key-resolution tests with a mocked `fetch` |
-| `assets/` | README and listing images (SVG sources and 2x PNGs) |
+| `assets/` | Screenshot of the plugin in the Paseo app |
 
 ## License
 
